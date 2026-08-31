@@ -2,8 +2,8 @@ import React, { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { BLOCK_TYPES, CHUNK_SIZE } from '../game/constants';
 import { createTexture, type TextureType } from '../textures/TextureFactory';
-import { useWorldStore } from '../store';
-import type { ThreeEvent } from '@react-three/fiber';
+
+
 
 // Generate materials lazily
 let materials: Record<number, THREE.Material | THREE.Material[]> | null = null;
@@ -66,8 +66,8 @@ const getMaterials = () => {
     const mDeadBush = createMat('dead_bush', true, 1.0, true);
     const mMushroomBrown = createMat('mushroom_brown', true, 1.0, true);
     const mMushroomRed = createMat('mushroom_red', true, 1.0, true);
-    const mVines = createMat('vines', true, 1.0, true);
-    const mLilypad = createMat('lilypad', true, 1.0, true);
+
+
 
     const mClay = createMat('clay');
     const mGravel = createMat('gravel');
@@ -94,7 +94,7 @@ const getMaterials = () => {
     const makeGrass = (top: THREE.Material, side: THREE.Material, bot: THREE.Material) => [side, side, top, bot, side, side];
     const makeSandstone = (side: THREE.Material, top: THREE.Material) => [side, side, top, top, side, side];
     const makeCactus = (side: THREE.Material, top: THREE.Material) => [side, side, top, side, side, side];
-    const makeFlora = (mat: THREE.Material) => mat; // Single material for all faces (easiest for cross/sprite)
+
 
     materials = {
       [BLOCK_TYPES.DIRT]: mDirt,
@@ -163,8 +163,8 @@ interface ChunkProps {
 
 export const Chunk: React.FC<ChunkProps> = React.memo(({ chunkX, chunkZ, data }) => {
   const meshRefs = useRef<Record<number, THREE.InstancedMesh>>({});
-  const addBlock = useWorldStore(state => state.addBlock);
-  const removeBlock = useWorldStore(state => state.removeBlock);
+
+
   
   const materials = useMemo(() => getMaterials(), []);
   

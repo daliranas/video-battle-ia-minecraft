@@ -61,7 +61,7 @@ const InventorySlot: React.FC<{
 );
 
 export const Inventory: React.FC = () => {
-  const { items, isOpen, toggleInventory, setSlot } = useInventoryStore();
+  const { items, isOpen, setSlot } = useInventoryStore();
   
   // Local state for "held" item (cursor item)
   const [cursorItem, setCursorItem] = useState<ItemStack | null>(null);

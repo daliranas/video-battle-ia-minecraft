@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { BLOCK_TYPES } from './game/constants';
+
 import { generateChunk } from './game/world';
 
 interface WorldState {

@@ -48,7 +48,7 @@ export const BLOCK_TYPES = {
 
 export type BlockType = typeof BLOCK_TYPES[keyof typeof BLOCK_TYPES];
 
-export const NON_SOLID_BLOCKS = new Set([
+export const NON_SOLID_BLOCKS = new Set<number>([
   BLOCK_TYPES.AIR,
   BLOCK_TYPES.WATER,
   BLOCK_TYPES.FLOWER_RED,

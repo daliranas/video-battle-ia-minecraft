@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useRef } from 'react';
 import { useAchievementStore } from '../../store/achievements';
 import { ACHIEVEMENTS, type Achievement } from '../../data/achievementsList';
 import { BlockIcon } from './BlockIcon';

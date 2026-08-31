@@ -3,7 +3,7 @@ import { useInventoryStore } from '../../store/inventory';
 import { BlockIcon } from './BlockIcon';
 
 const SLOT_SIZE = 40;
-const HOTBAR_WIDTH = SLOT_SIZE * 9 + 20; // + padding
+
 
 export const Hotbar: React.FC = () => {
   const items = useInventoryStore(state => state.items);

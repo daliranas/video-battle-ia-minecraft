@@ -74,6 +74,7 @@ export const Player: React.FC = () => {
         // Block Interaction
         const mesh = hit.object as THREE.InstancedMesh;
         const tempMatrix = new THREE.Matrix4();
+
         mesh.getMatrixAt(hit.instanceId, tempMatrix);
         const position = new THREE.Vector3();
         position.setFromMatrixPosition(tempMatrix);
@@ -138,7 +139,7 @@ export const Player: React.FC = () => {
     return () => document.removeEventListener('mousedown', handleMouseDown);
   }, [camera, scene, removeBlock, addBlock, getBlock, items, selectedSlot, incrementBlockStat, damageMob]);
 
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     // Cap delta to avoid huge jumps on lag
     const dt = Math.min(delta, 0.1);
 

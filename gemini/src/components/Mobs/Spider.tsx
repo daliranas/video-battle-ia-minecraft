@@ -2,13 +2,9 @@ import React, { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
-interface MobProps {
-  isMoving: boolean;
-  isAttacking: boolean;
-  isHit: boolean;
-}
+interface SpiderProps { isMoving: boolean; isHit: boolean; }
 
-export const SpiderModel: React.FC<MobProps> = ({ isMoving, isAttacking, isHit }) => {
+export const SpiderModel: React.FC<SpiderProps> = ({ isMoving, isHit }) => {
   const group = useRef<THREE.Group>(null);
   
   // Create refs for legs (we'll just use an array of refs or similar structure in a real app, 
@@ -37,7 +33,7 @@ export const SpiderModel: React.FC<MobProps> = ({ isMoving, isAttacking, isHit }
 
         // Leg animation
         if (isMoving) {
-            group.current.children.forEach((child, index) => {
+            group.current.children.forEach((child) => {
                 if (child.name.startsWith('leg')) {
                     const legIndex = parseInt(child.name.replace('leg', ''));
                     // Alternate legs

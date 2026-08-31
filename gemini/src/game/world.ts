@@ -308,7 +308,7 @@ export const generateChunk = (chunkX: number, chunkZ: number) => {
 
       // Fill Column
       for (let y = 0; y < WORLD_HEIGHT; y++) {
-        let type = BLOCK_TYPES.AIR;
+        let type: number = BLOCK_TYPES.AIR;
 
         if (y === 0) {
             type = BLOCK_TYPES.BEDROCK;
@@ -363,12 +363,7 @@ export const generateChunk = (chunkX: number, chunkZ: number) => {
   // 2. Generate Vegetation
   const padding = 4;
   
-  const seededRandom = (x: number, z: number) => {
-      const sin = Math.sin(x * 12.9898 + z * 78.233) * 43758.5453;
-      return sin - Math.floor(sin);
-  };
-
-  for (let x = -padding; x < CHUNK_SIZE + padding; x++) {
+for (let x = -padding; x < CHUNK_SIZE + padding; x++) {
     for (let z = -padding; z < CHUNK_SIZE + padding; z++) {
       const worldX = chunkX * CHUNK_SIZE + x;
       const worldZ = chunkZ * CHUNK_SIZE + z;

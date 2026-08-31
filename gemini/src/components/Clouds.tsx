@@ -57,7 +57,7 @@ export const Clouds: React.FC = () => {
       tempObject.position.set(wrappedX, CLOUD_Y, particle.z);
       tempObject.scale.set(CLOUD_WIDTH, CLOUD_HEIGHT, CLOUD_DEPTH);
       tempObject.updateMatrix();
-      meshRef.current.setMatrixAt(i, tempObject.matrix);
+      meshRef.current?.setMatrixAt(i, tempObject.matrix);
     });
     
     meshRef.current.instanceMatrix.needsUpdate = true;
