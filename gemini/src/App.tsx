@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Sky, Stats, Stars } from '@react-three/drei';
+import { Sky, Stars } from '@react-three/drei';
 import { useWorldStore } from './store';
 import { useInventoryStore } from './store/inventory';
 import { Chunk } from './components/Chunk';
@@ -16,7 +16,7 @@ import { AchievementToast } from './components/UI/AchievementToast';
 import { useAchievementCheck } from './hooks/useAchievementCheck';
 import { MobManager } from './components/Mobs/MobManager';
 import { RENDER_DISTANCE, CHUNK_SIZE } from './game/constants';
-import * as THREE from 'three';
+
 
 const Game = () => {
   const chunks = useWorldStore(state => state.chunks);
@@ -109,16 +109,16 @@ const Game = () => {
 
 // Error Boundary simple
 class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { hasError: boolean, error: Error | null }> {
-  constructor(props: any) {
+  constructor(props: { children: React.ReactNode }) {
     super(props);
     this.state = { hasError: false, error: null };
   }
 
-  static getDerivedStateFromError(error: any) {
+  static getDerivedStateFromError(error: Error) {
     return { hasError: true, error };
   }
 
-  componentDidCatch(error: any, errorInfo: any) {
+  componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     console.error("ErrorBoundary caught an error", error, errorInfo);
   }
 
@@ -137,7 +137,7 @@ class ErrorBoundary extends React.Component<{ children: React.ReactNode }, { has
 }
 
 function App() {
-  const { toggleInventory, toggleMenu, setMenuOpen, isInventoryOpen, isMenuOpen } = useInventoryStore();
+  const { toggleInventory, toggleMenu, setMenuOpen, isOpen: isInventoryOpen, isMenuOpen } = useInventoryStore();
   
   // Hooks
   useAchievementCheck();
@@ -185,7 +185,7 @@ function App() {
     <div style={{ width: '100vw', height: '100vh', userSelect: 'none' }}>
       <ErrorBoundary>
         <Canvas shadows camera={{ fov: 75, far: 200 }}> 
-            {/* <Stats /> Removed per user request */}
+            {/*  Removed per user request */}
             <Game />
         </Canvas>
       </ErrorBoundary>

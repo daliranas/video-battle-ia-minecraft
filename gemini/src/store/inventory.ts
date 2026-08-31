@@ -50,7 +50,7 @@ interface InventoryState {
 }
 
 const INVENTORY_SIZE = 36;
-const HOTBAR_SIZE = 9;
+
 
 export const useInventoryStore = create<InventoryState>((set, get) => ({
   items: Array(INVENTORY_SIZE).fill(null).map((_, i) => {

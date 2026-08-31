@@ -1,4 +1,4 @@
-import React, { useRef, useState, useMemo } from 'react';
+import React, { useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { useWorldStore } from '../../store';
@@ -20,12 +20,12 @@ interface MobControllerProps {
 }
 
 export const MobController: React.FC<MobControllerProps> = ({ mob }) => {
-  const { id, type, position, rotation } = mob;
+  const { id, type, position } = mob;
   const updateMob = useMobStore(state => state.updateMob);
   const getBlock = useWorldStore(state => state.getBlock);
   
   // Player stats
-  const playerHealth = useInventoryStore(state => state.health);
+
   const setPlayerHealth = useInventoryStore(state => state.setHealth);
 
   const { camera } = useThree(); // Player is camera
@@ -192,8 +192,8 @@ export const MobController: React.FC<MobControllerProps> = ({ mob }) => {
   return (
     <group ref={group} userData={{ mobId: id, isMob: true }}>
         {type === 'zombie' && <ZombieModel isMoving={isMoving} isAttacking={isAttacking} isHit={isHit} />}
-        {type === 'skeleton' && <SkeletonModel isMoving={isMoving} isAttacking={isAttacking} isHit={isHit} />}
-        {type === 'spider' && <SpiderModel isMoving={isMoving} isAttacking={isAttacking} isHit={isHit} />}
+        {type === 'skeleton' && <SkeletonModel isMoving={isMoving} isHit={isHit} />}
+        {type === 'spider' && <SpiderModel isMoving={isMoving} isHit={isHit} />}
         
         {/* Simple Health Bar */}
         {mob.health < mob.maxHealth && (

@@ -2,13 +2,9 @@ import React, { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
-interface MobProps {
-  isMoving: boolean;
-  isAttacking: boolean;
-  isHit: boolean;
-}
+interface SkeletonProps { isMoving: boolean; isHit: boolean; }
 
-export const SkeletonModel: React.FC<MobProps> = ({ isMoving, isAttacking, isHit }) => {
+export const SkeletonModel: React.FC<SkeletonProps> = ({ isMoving, isHit }) => {
   const group = useRef<THREE.Group>(null);
   const leftLeg = useRef<THREE.Mesh>(null);
   const rightLeg = useRef<THREE.Mesh>(null);

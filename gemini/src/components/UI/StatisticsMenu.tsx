@@ -5,7 +5,7 @@ import { BLOCK_TYPES } from '../../game/constants';
 
 type Tab = 'general' | 'blocks' | 'items';
 
-const StatRow: React.FC<{ icon?: React.ReactNode; label: string; value: string | number }> = ({ icon, label, value }) => (
+export const StatRow: React.FC<{ icon?: React.ReactNode; label: string; value: string | number }> = ({ icon, label, value }) => (
   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '5px 10px', borderBottom: '1px solid #444' }}>
     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         {icon && <div style={{ width: 24, display: 'flex', justifyContent: 'center' }}>{icon}</div>}
